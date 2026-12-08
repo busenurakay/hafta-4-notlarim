@@ -29,8 +29,11 @@ Bir işletim sistemi (Windows veya Ubuntu gibi) değildir; Ubuntu'nun üzerinde 
 Otonom Araç Geliştiricileri Neden ROS Kullanır?
 
 • Tekerleği yeniden icat etmemek için: Her otonom araç ekibi sıfırdan kamera sürücüsü, haritalama veya engel aşma kodu yazmak zorunda kalmaz; ROS'un hazır ve ücretsiz kütüphanelerini kullanır.
+
 • Parçaları kolayca değiştirebilmek için: Aracın üzerindeki bir sensör bozulduğunda veya daha iyi bir modelle değiştirildiğinde tüm yazılımı baştan yazmak gerekmez; sadece o parçanın düğümünü güncellemek yeterlidir.
+
 • Gerçek yola çıkmadan test edebilmek için: Geliştirilen otonom sürüş kodları, önce Gazebo veya CARLA gibi simülasyon ortamlarında sanal bir araca yüklenip trafikte test edilir, sorunsuz çalıştığından emin olunca gerçek araca aktarılır.
+
 
 **RViz** (ROS Visualization): Robotun veya otonom aracın "kendi gözünden dünyayı nasıl gördüğünü" izlediğimiz **3 boyutlu görselleştirme** aracıdır. LiDAR'dan gelen noktaları, kameranın gördüğü nesneleri veya aracın çizdiği rotayı ekranda canlı olarak görmemizi ve sensörlerin doğru çalışıp çalışmadığını kontrol etmemizi sağlar.
 
