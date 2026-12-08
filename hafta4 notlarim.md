@@ -40,10 +40,42 @@ Otonom Araç Geliştiricileri Neden ROS Kullanır?
 
 **Topic (Konu / Kanal):** Node'ların birbirleriyle veri alışverişi yaptığı **haberleşme kanallarıdır**. Bir node veriyi belirli bir isimle (örneğin /arac_hizi) bu kanala yayınlar (Publisher), bu veriye ihtiyacı olan diğer node'lar da o kanala abone olup veriyi dinler (Subscriber). Tıpkı bir radyo yayını (Publisher) ve o frekansı açıp dinleyen radyolar (Subscriber) gibi çalışır.
 
+**ROSBAG**
+Nedir? ROS sisteminde çalışırken topic'ler üzerinden akan sensör verilerini ve mesajları (kamera görüntüleri, LiDAR nokta bulutları, GPS/IMU verileri vb.) zaman damgalarıyla birlikte bir dosyaya kaydetmeye ve daha sonra bu kaydı tekrar oynatmaya yarayan araçtır.
 
+Ne İçin Kullanılır? Bunu otonom aracın **"kara kutusu"** veya bir **"ekran kaydı"** gibi düşünebiliriz. Gerçek bir aracı sürekli piste veya trafiğe çıkarmak maliyetli ve zordur. Bunun yerine araç sahadayken sensör verileri bir kez rosbag ile kaydedilir; daha sonra masa başında sanki araç o an gerçekten yoldaymış gibi bu kayıt tekrar oynatılarak (replay) algoritmalar test edilir ve hatalar ayıklanır.
+• Sahada kaydedilen bir senaryo (örneğin ani yaya çıkması), ofis ortamında defalarca oynatılarak algılama ve karar verme algoritmaları iyileştirilir.
+•  sensörlerin verilerini milisaniyelik zaman damgalarıyla saklayarak verilerin birbirleriyle uyumlu işlenmesini sağlar.
+•  Yapay zeka ve derin öğrenme modellerini (nesne tanıma, şerit takibi vb.) eğitmek için ham sensör verilerinin toplanıp etiketlenmesinde kullanılır.
+• Otonom sürüş sırasında yaşanan beklenmedik bir manevranın veya hatanın kaynağını geriye dönük incelemeye olanak tanır.
 
+**BİR ROSBAG KAYDI NASIL ALINIR**
+**Kayıt Alma (Record):**
 
+Belirli bir topic'i kaydetmek için: ros2 bag record /topic_adi (Örneğin: ros2 bag record /arac_hizi)
 
+O an sistemde aktif olan tüm topic'leri kaydetmek için: ros2 bag record -a (-a "all" yani hepsi anlamına gelir).
+
+Kaydı durdurmak için terminalde Ctrl + C tuşlarına basılır; bulunduğu klasöre kayıt dosyalarını içeren bir klasör oluşturur.
+
+**Kayıt Hakkında Bilgi Alma (Info):**
+
+Kaydın ne kadar sürdüğünü, boyutunu ve içinde hangi topic'lerin olduğunu görmek için: ros2 bag info <kayit_klasoru_adi>
+
+**Kaydı Oynatma (Play):**
+
+Alınan kaydı sisteme sanki canlı sensör verisi geliyormuş gibi tekrar yayınlamak için: ros2 bag play <kayit_klasoru_adi>
+
+Kayıt oynatılırken başka bir terminalde ros2 topic echo veya RViz açarak geçmişte kaydedilen verileri canlıymış gibi izleyebilirsin.
+
+_Kırmızı ışıkta sert fren senaryosu:_
+• Sorun: Otonom araç kırmızı ışıkta çok geç ve sert fren yaparak duruyor.
+
+• Kayıt: Sahada sadece ön kamera görüntüsü (/kamera/goruntu) ve hız komutu (/arac/hiz_komutu) ros2 bag record ile kaydedilir.
+
+• Analiz: Kayıt ofiste tekrar oynatılır (ros2 bag play). Kameranın kırmızı ışığı zamanında gördüğü, ancak fren komutunun ışığa çok yaklaşıldığında üretildiği tespit edilir.
+
+• Çözüm: Frenleme mesafesi ayarı güncellenir ve araç tekrar trafiğe çıkarılmadan aynı kayıt üzerinden test edilerek sorunun çözüldüğü doğrulanır.
 
 
 
